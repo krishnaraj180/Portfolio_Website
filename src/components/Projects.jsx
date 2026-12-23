@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, Github } from "lucide-react";
 import { projects } from "@/data/projects";
+import ProjectExhibition from "@/components/projects/ProjectExhibition";
 
 const cardVariants = {
   hidden: { opacity: 0, y: 30, scale: 0.97 },
@@ -20,28 +21,29 @@ const cardVariants = {
   }),
 };
 
-export default function Projects() {
+export default function Projects({ initialShowAll = false }) {
   const [activeCategory, setActiveCategory] = useState("All");
-  const [showAll, setShowAll] = useState(false);
+  const [showAll, setShowAll] = useState(initialShowAll);
   const [openCaseStudy, setOpenCaseStudy] = useState(null);
 
   const categories = [
     "All",
-    ...new Set(projects.map((project) => project.category)),
+    ...new Set(projects.flatMap((project) => [project.projectType, project.category]).filter(Boolean)),
   ];
 
   const categoryProjects =
     activeCategory === "All"
       ? projects
-      : projects.filter((project) => project.category === activeCategory);
+      : projects.filter((project) => project.category === activeCategory || project.projectType === activeCategory);
 
   const visibleProjects =
     activeCategory === "All" && !showAll
-      ? categoryProjects.filter((project) => project.featured)
+      ? categoryProjects.filter((project) => !project.featured)
       : categoryProjects;
 
   return (
     <>
+      {!initialShowAll && <ProjectExhibition projects={projects.filter((project) => project.featured).slice(0, 4)} />}
       {/* Filter buttons */}
       <div
         className="mb-7 flex flex-wrap gap-2"
@@ -159,7 +161,7 @@ export default function Projects() {
 
                 {/* Highlights */}
                 <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-500">
-                  {p.highlights.map((highlight) => (
+                  {(p.highlights || p.features || []).map((highlight) => (
                     <li key={highlight} className="list-inside list-disc">
                       {highlight}
                     </li>
@@ -214,7 +216,7 @@ export default function Projects() {
                               What I built
                             </h4>
                             <p className="mt-1 text-zinc-400">
-                              {p.highlights.join(" · ")}
+                              {(p.highlights || p.features || []).join(" · ")}
                             </p>
                           </div>
                         </div>
@@ -225,6 +227,16 @@ export default function Projects() {
 
                 {/* Action links */}
                 <div className="mt-auto flex flex-wrap gap-2 pt-5">
+                  <motion.a
+                    href={`/projects/${p.slug}`}
+                    aria-label={`Open case study for ${p.name}`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-violet-300/40 bg-violet-300/10 px-3 py-2 text-sm text-violet-100 transition-all duration-300 hover:bg-violet-300/20"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    Case study
+                    <ArrowUpRight size={14} />
+                  </motion.a>
                   {p.live !== "#" && (
                     <motion.a
                       href={p.live}

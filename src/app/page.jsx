@@ -1,5 +1,7 @@
 "use client";
 
+import PremiumHome from "@/components/PremiumHome";
+
 import { useRef, useEffect, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import {
@@ -124,7 +126,7 @@ const services = [
 ];
 
 /* ── Page ───────────────────────────────────────────── */
-export default function Home() {
+function LegacyHome() {
   return (
     <>
       <a className="skip-link" href="#main-content">
@@ -572,3 +574,5 @@ export default function Home() {
     </>
   );
 }
+
+export default PremiumHome;
