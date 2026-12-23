@@ -1,0 +1,8 @@
+export const services = [
+  { id: "landing-page", title: "Landing Page Development", description: "A focused page for a launch, product or campaign.", benefits: "Clear positioning and a strong path to action.", technologies: ["Next.js", "React", "Tailwind CSS"], projectTypes: ["landing-page"] },
+  { id: "business-website", title: "Business Website Development", description: "A polished responsive site for a growing business.", benefits: "A trustworthy digital presence that is easy to maintain.", technologies: ["Next.js", "CMS-ready UI", "SEO"], projectTypes: ["business-website"] },
+  { id: "web-application", title: "Custom Web Applications", description: "Interfaces and workflows shaped around a real operational need.", benefits: "Less manual work and a clearer experience for users.", technologies: ["React", "Node.js", "MongoDB"], projectTypes: ["web-application"] },
+  { id: "saas", title: "SaaS Product Development", description: "A focused foundation for turning a product idea into a useful application.", benefits: "A scalable product experience with a deliberate first release.", technologies: ["Next.js", "APIs", "Auth"], projectTypes: ["saas"] },
+  { id: "ai", title: "AI Integration", description: "Practical AI features connected to a product workflow.", benefits: "Reduce repetitive work while keeping the user in control.", technologies: ["APIs", "Automation", "React"], projectTypes: ["web-application", "saas"] },
+  { id: "upgrade", title: "Existing Website Redesign", description: "A considered upgrade for an existing product or site.", benefits: "Better clarity, responsiveness and maintainability without starting over.", technologies: ["React", "Next.js", "UI systems"], projectTypes: ["upgrade"] },
+];

@@ -1,0 +1,4 @@
+import Projects from "@/components/Projects";
+
+export const metadata = { title: "Selected Work | Krishnaraj R.", description: "Project showcase and engineering case studies by Krishnaraj R." };
+export default function ProjectsPage() { return <main className="min-h-screen px-5 pb-24 pt-32 sm:px-8"><div className="mx-auto max-w-6xl"><p className="font-mono text-[10px] uppercase tracking-[.2em] text-violet-300">Selected work</p><h1 className="mt-4 max-w-3xl text-5xl font-medium tracking-[-.06em] text-white sm:text-7xl">Projects with a point of view<span className="text-violet-300">.</span></h1><p className="mt-6 max-w-xl text-base leading-7 text-zinc-400">Explore the interfaces, applications and API-driven products in the portfolio. Open a case study for the reasoning behind each build.</p><div className="mt-14"><Projects initialShowAll /></div></div></main>; }
